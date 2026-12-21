@@ -1,20 +1,32 @@
-/* J-Town rental dark theme */
-:root { color-scheme: dark; }
-html, body { background:#0d1015 !important; color:#edf1f7 !important; }
-header, nav { background:#11151c !important; }
-section, .tile, .card, .equipment-tile, .modal-card, .display-rental, .calendar-day, .calendar-detail { background:#1a202a !important; color:#edf1f7 !important; border-color:#394352 !important; }
-input, select, textarea { background:#111720 !important; color:#f2f5fa !important; border-color:#536176 !important; }
-input:focus, select:focus, button:focus-visible { outline:2px solid #79b8ff; outline-offset:3px; }
-p, small, .muted, .equipment-tile small, .rental-phone, .rental-status, .calendar-legend { color:#b6c1d0 !important; }
-.link-button, .calendar-date { color:#d4deec !important; }
+/* J-Town rental black and red theme (matches logo.jpg) */
+:root { color-scheme: dark; --jt-red:#d71932; --jt-red-bright:#ff3b52; --jt-black:#000; --jt-panel:#141414; --jt-panel-2:#1c1c1c; --jt-border:#4a1d24; }
+html, body { background:#000 !important; color:#f4f4f4 !important; }
+header, nav { background:#0a0a0a !important; }
+header { border-bottom:6px solid var(--jt-red) !important; color:#fff !important; display:grid !important; grid-template-columns:auto 1fr; column-gap:18px; align-items:center; }
+header::before { content:''; grid-column:1; grid-row:1 / span 6; width:150px; height:90px; background:url('logo.jpg') center / contain no-repeat; border-radius:6px; }
+header > * { grid-column:2; }
+nav { border-bottom:1px solid var(--jt-border) !important; }
+section, .tile, .card, .equipment-tile, .modal-card, .display-rental, .calendar-day, .calendar-detail { background:var(--jt-panel) !important; color:#f4f4f4 !important; border-color:var(--jt-border) !important; }
+h1, h2, h3 { color:#fff !important; }
+h2 { border-left:4px solid var(--jt-red); padding-left:10px; }
+input, select, textarea { background:#0b0b0b !important; color:#fff !important; border:1px solid #6b2b34 !important; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline:2px solid var(--jt-red-bright); outline-offset:3px; }
+button { background:var(--jt-red) !important; color:#fff !important; border:1px solid var(--jt-red) !important; }
+button:hover { background:var(--jt-red-bright) !important; border-color:var(--jt-red-bright) !important; }
+button.secondary, button.link-button { background:#1a1a1a !important; color:#fff !important; border:1px solid var(--jt-red) !important; }
+button.secondary:hover { background:#2a1014 !important; }
+button:disabled { opacity:.5; }
+p, small, .muted, .equipment-tile small, .rental-phone, .rental-status, .calendar-legend, #status { color:#c4c4c4 !important; }
+.link-button, .calendar-date { color:#fff !important; background:transparent !important; border:0 !important; }
 .low, .calendar-booking { background:#44351a !important; color:#ffe6a0 !important; border-color:#bc9134 !important; }
-.none, .card.overdue-card, .display-rental.overdue-card, .calendar-detail.late, .calendar-booking.late, #overdueReturnModal .modal-card { background:#45202b !important; border-color:#fa657e !important; }
-.overdue, .error, #overdueReturnTitle, #overdueReturnMessage, .calendar-booking.late { color:#ff91a5 !important; }
+.none, .card.overdue-card, .display-rental.overdue-card, .calendar-detail.late, .calendar-booking.late, #overdueReturnModal .modal-card { background:#4a0f1a !important; border-color:var(--jt-red-bright) !important; }
+.overdue, .error, #overdueReturnTitle, #overdueReturnMessage, .calendar-booking.late { color:#ff8a9b !important; }
 .due-ok, .success { color:#7fe0a0 !important; }
 .calendar-booking.checked-out:not(.late) { background:#203d61 !important; color:#c5e1ff !important; }
-.calendar-day.blank { background:#11151c !important; }
-.calendar-day.today { border-color:#7fe0a0 !important; }
-.jtown-attachment { display:block; color:#c7ddf8 !important; margin:5px 0; overflow-wrap:anywhere; }
+.calendar-day.blank { background:#0a0a0a !important; }
+.calendar-day.today { border-color:var(--jt-red-bright) !important; box-shadow:0 0 0 1px var(--jt-red-bright); }
+.jtown-attachment { display:block; color:#ffb3bd !important; margin:5px 0; overflow-wrap:anywhere; }
 #jtownSleep { position:fixed; inset:0; z-index:2147483647; background:#000 !important; display:grid; place-items:center; }
 #jtownSleep[hidden] { display:none !important; }
-#jtownSleep button { background:#181818; color:#aaa; border:1px solid #444; border-radius:6px; padding:8px 12px; font:13px system-ui,sans-serif; cursor:pointer; }
+#jtownSleep button { background:#181818 !important; color:#aaa !important; border:1px solid #444 !important; border-radius:6px; padding:8px 12px; font:13px system-ui,sans-serif; cursor:pointer; }
+@media (max-width:520px) { header::before { width:100px; height:60px; } }
